@@ -1,20 +1,14 @@
 class Lld < Formula
   desc "LLVM Project Linker"
   homepage "https://lld.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   livecheck do
     formula "llvm"
-  end
-
-  bottle do
-    root_url "https://github.com/WasmEdge/homebrew-llvm/releases/download/bottle-lld"
-    rebuild 1
-    sha256 cellar: :any, arm64_sequoia: "26f5e871e575c9280aa9518a39f36f4e187369fb42e64e4aba88e37cfb019e9d"
   end
 
   depends_on "cmake" => :build
